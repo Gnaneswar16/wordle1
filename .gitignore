@@ -1,0 +1,20 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# Linting
+.ruff_cache/
+
+# Game-generated history
+history.json
+test_history.json
+
+# Environment variables
+.env
