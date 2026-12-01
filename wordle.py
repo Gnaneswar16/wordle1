@@ -28,7 +28,6 @@ def load_words(filename: str = "words.txt") -> set[str]:
 
     return words
 
-
 def play_game(words: set[str], history: GameHistory) -> None:
 
     secret_word = random.choice(list(words))
