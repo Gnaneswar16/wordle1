@@ -44,9 +44,7 @@ def play_game(words: set[str], history: GameHistory) -> None:
             result = game.make_guess(guess)
             print(result)
 
-        except CustomException as error:
-            print(f"Invalid guess: {error}")
-            continue
+        
 
     if game.is_won:
         print(f"\nCongratulations! You guessed '{secret_word}'.")
