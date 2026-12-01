@@ -56,6 +56,8 @@ def evaluate_guess(secret: str, guess: str) -> GuessResult:
 
     return GuessResult(guess, statuses)
 
+class CustomException(Exception):
+    pass
 
 class Game:
     def __init__(self, secret_word: str, word_list: set[str]) -> None:
@@ -72,23 +74,27 @@ class Game:
     def make_guess(self, word: str) -> GuessResult:
         word = word.lower()
 
-        if self.is_over:
-            raise RuntimeError("The game is already over.")
+        try:
+            if self.is_over:
+                raise RuntimeError("The game is already over.")
 
-        if word != word.strip():
-            raise ValueError("Guess cannot contain surrounding spaces.")
+            if word != word.strip():
+                raise ValueError("Guess cannot contain surrounding spaces.")
 
-        if len(word) != WORD_LENGTH:
-            raise ValueError(f"Guess must contain exactly {WORD_LENGTH} letters.")
+            if len(word) != WORD_LENGTH:
+                raise ValueError(f"Guess must contain exactly {WORD_LENGTH} letters.")
 
-        if word not in self.word_list:
-            raise ValueError("Word is not in the word list.")
+            if word not in self.word_list:
+                raise ValueError("Word is not in the word list.")
 
-        result = evaluate_guess(self.secret_word, word)
+            result = evaluate_guess(self.secret_word, word)
 
-        self.guesses.append(result)
+            self.guesses.append(result)
 
-        return result
+            return result
+
+        except Exception as error:
+            raise CustomException(str(error)) from error
 
     @property
     def guess_count(self) -> int:

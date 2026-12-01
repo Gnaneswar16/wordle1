@@ -1,7 +1,7 @@
 import random
 from pathlib import Path
 
-from game import MAX_GUESSES, WORD_LENGTH, Game
+from game import MAX_GUESSES, WORD_LENGTH, Game, CustomException
 from history import GameHistory
 
 
@@ -45,7 +45,7 @@ def play_game(words: set[str], history: GameHistory) -> None:
             result = game.make_guess(guess)
             print(result)
 
-        except ValueError as error:
+        except CustomException as error:
             print(f"Invalid guess: {error}")
             continue
 
